@@ -21,7 +21,7 @@ const CONFIG = {
   usarCartasDiseno: true,
 
   // 31 símbolos. Para reemplazarlos, sobrescribe los archivos manteniendo el nombre.
-  rutaSimbolo: (n) => `assets/simbolos/simbolo-${String(n).padStart(2, '0')}.webp`,
+  rutaSimbolo: (n) => `assets/simbolos/simbolo-${String(n).padStart(2, '0')}.svg`,
 };
 
 /* ---------- Generación de cartas (plano proyectivo de orden 5) ----------

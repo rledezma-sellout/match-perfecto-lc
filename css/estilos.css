@@ -46,11 +46,12 @@ html, body {
 
 body { display: flex; align-items: center; justify-content: center; }
 
-/* Escenario 9:16 que se adapta a la pantalla. 1cqw = 1% del ancho del escenario */
+/* Escenario 3:4 (vertical) que se adapta a la pantalla. 1cqw = 1% del ancho del escenario.
+   Las posiciones se midieron sobre las referencias de 1500×2000 px (15 px = 1cqw). */
 #escenario {
   position: relative;
-  width: min(100vw, 100vh * 9 / 16);
-  aspect-ratio: 9 / 16;
+  width: min(100vw, 100vh * 3 / 4);
+  aspect-ratio: 3 / 4;
   background: var(--color-fondo) var(--fondo-imagen) center / cover no-repeat;
   color: var(--color-texto);
   font-family: var(--font-texto);
@@ -105,52 +106,59 @@ body { display: flex; align-items: center; justify-content: center; }
   letter-spacing: .02em; text-align: center; line-height: .95;
 }
 
-.inicio-pie {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  padding: 18cqw 0 7cqw;
-  display: flex; flex-direction: column; align-items: center; gap: 5cqw;
-  background: linear-gradient(to bottom, transparent, var(--color-fondo) 45%);
-  z-index: 3;
+.inicio-pie { position: absolute; inset: 0; z-index: 3; }
+/* Texto: líneas en y ≈ 1673–1709 y 1726–1761 px de la referencia */
+.instruccion {
+  position: absolute; left: 0; right: 0; top: 110.78cqw;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 2.65cqw; line-height: 3.47cqw; text-align: center;
 }
-.instruccion { font-size: 3.6cqw; text-align: center; line-height: 1.35; }
+/* Botón: 594–905 × 1802–1923 px de la referencia */
+#btn-iniciar {
+  position: absolute; left: 50%; bottom: 5.07cqw; transform: translateX(-50%);
+  width: 20.8cqw; height: 8.13cqw; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.1cqw; letter-spacing: 0;
+}
+#btn-iniciar:active { transform: translateX(-50%) scale(.95); }
 
 /* ---------- PANTALLA JUEGO ---------- */
 #pantalla-juego { background: url("../assets/img/fondo-juego.webp") center top / cover no-repeat; }
 
 /* Los valores se ubican dentro del marco dibujado en la imagen de fondo.
-   Coordenadas medidas sobre la imagen 1125×2000 (1 px ≈ 0.0889cqw). */
+   Coordenadas medidas sobre la referencia 1500×2000 (15 px = 1cqw). */
 .hud {
   position: absolute; inset: 0;
   pointer-events: none;
   color: var(--color-acento);
   font-family: var(--font-boton);
-  font-size: 4.3cqw;
+  font-size: 3.15cqw;
   line-height: 1;
 }
 .hud-tiempo, .hud-aciertos {
   position: absolute;
-  top: 30.2cqw;                 /* centro vertical del marco (y = 340 px) */
+  top: 22.67cqw;                /* centro vertical del marco (y = 340 px) */
   transform: translateY(-50%);
   white-space: nowrap;
   text-box: trim-both cap alphabetic;
 }
-.hud-tiempo   { left: 25cqw; font-variant-numeric: tabular-nums; }   /* a la derecha del ícono de reloj */
-.hud-aciertos { left: 48cqw; }                                      /* a la derecha de la lupa */
+.hud-tiempo   { left: 31.84cqw; font-variant-numeric: tabular-nums; }   /* texto desde x = 479 px */
+.hud-aciertos { left: 48.5cqw; }                                       /* texto desde x = 729 px */
 .hud.urgente .hud-tiempo { color: var(--color-error); animation: latido .5s ease-in-out infinite alternate; }
 
-/* Zona libre entre la instrucción (y ≈ 445 px) y el pie (y ≈ 1900 px) */
-.cartas { position: absolute; left: 0; right: 0; top: 43cqw; height: 122cqw; }
+/* Cartas: círculos de 733 px; A en x 140 / y 514, B en x 627 / y 1117 de la referencia */
+.cartas { position: absolute; inset: 0; }
 
 .carta {
   position: absolute;
-  width: 64cqw; height: 64cqw;
+  width: 48.87cqw; height: 48.87cqw;
   /* borde dibujado hacia adentro: así el 0–100 % de las posiciones del diseño es la carta completa */
-  box-shadow: inset 0 0 0 .7cqw var(--color-texto);
+  box-shadow: inset 0 0 0 .45cqw var(--color-texto);
   border-radius: 50%;
   transition: transform .3s ease, opacity .3s ease;
 }
-.carta-a { left: 3cqw;  top: 0; }
-.carta-b { right: 3cqw; top: 58cqw; }
+.carta-a { left: 9.33cqw;  top: 34.27cqw; }
+.carta-b { left: 41.8cqw;  top: 74.47cqw; }
 .carta.saliendo { transform: scale(.6) rotate(-25deg); opacity: 0; }
 .carta.entrando { transform: scale(.6) rotate(25deg); opacity: 0; transition: none; }
 
@@ -171,9 +179,9 @@ body { display: flex; align-items: center; justify-content: center; }
 #pantalla-ganaste {
   background: url("../assets/img/fondo-ganaste.webp") center top / cover no-repeat;
   justify-content: flex-end;
-  padding-bottom: 8cqw;
+  padding-bottom: 6cqw;
 }
-/* Botón al 50% del tamaño normal */
+/* Botón al 50% del tamaño normal, centrado abajo */
 #pantalla-ganaste .boton,
 #pantalla-perdiste .boton { font-size: 3cqw; padding: 1.85cqw 5cqw; }
 
@@ -181,15 +189,15 @@ body { display: flex; align-items: center; justify-content: center; }
 #pantalla-perdiste {
   background: url("../assets/img/fondo-perdiste.webp") center top / cover no-repeat;
   justify-content: flex-end;
-  padding-bottom: 8cqw;
+  padding-bottom: 6cqw;
 }
-/* Debajo de "PARA LA PRÓXIMA" (que termina en y ≈ 495 px de la imagen 1125×2000) */
+/* Debajo de "PARA LA PRÓXIMA" (termina en y ≈ 550 px de la imagen 1500×2000), sobre la hamburguesa */
 .perdiste-aciertos {
   position: absolute; left: 0; right: 0;
-  top: 50cqw;
+  top: 38cqw;
   text-align: center;
   font-family: var(--font-boton);
-  font-size: 5.5cqw;
+  font-size: 4.2cqw;
   letter-spacing: .02em;
   color: var(--color-texto);
 }
